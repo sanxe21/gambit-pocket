@@ -132,10 +132,21 @@ em{font-style:normal;color:#b79bff}.logo{gap:6px}.extra summary{cursor:pointer;f
 #review:not([hidden]),#tipTrain:not([hidden]){display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;background:#282335;color:#e0d4ff;border-radius:12px;padding:12px;font-size:13px;line-height:1.55}
 #detail{color:#c6bdd6}#retry{padding:9px}
 @media(max-width:740px){.tools button{padding:7px;font-size:12px}}
+#timeline{margin-top:11px;font-size:13px;font-variant-numeric:tabular-nums}
+#scrub{display:block;width:100%;margin:0;height:30px;padding:0;cursor:pointer;touch-action:pan-y}
+#forks:not(:empty){border-top:1px solid #34343f;padding:8px 0 2px;max-height:138px;overflow:auto}
+.fork{display:flex;align-items:center;gap:6px;overflow-x:auto;margin-top:5px}
+.fork button{white-space:nowrap;min-height:36px;padding:7px 12px}
+.fork [aria-pressed=true]{background:#483964;border-color:#9673dd}
+#timeline + .nav{margin-top:2px}.training #forks{display:none}
 </style></head>
 <body><header><div class="flex logo"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#b79bff"/><path d="M10 35h25v-3H10zm2-6q1-5 8-8l-1-3-7 5-4-4 9-11V4l5 4q13 1 11 21H21q6-5 5-12-2 8-10 12Z" fill="#211736"/><circle cx="17" cy="14" r="1.5" fill="#b79bff"/></svg>Gambit <em>Pocket</em><span class="sub">Шахматная лаборатория</span></div><div class="flex"><span id="engine" class="live">Запуск движка</span><button id="saves" class="ghost" aria-label="Сохранённые позиции" data-i="bookmark"></button><button class="primary" id="import" data-i="upload">Снимок</button></div></header>
 <main><section><div class="row top"><div id="turn"></div><div class="flex"><button id="eye" class="ghost" title="Показать или скрыть стрелки" data-i="eye"></button><button class="ghost" id="flip" data-i="flip" title="Перевернуть доску"></button><button id="edit" data-i="edit">Редактор</button></div></div>
 <div id="balance"><div class="row"><strong id="lead">Оценка позиции</strong><span id="value">…</span></div><div id="rail"><div id="fill"></div></div><div class="row"><small>Белые +</small><small id="change"></small><small>− Чёрные</small></div></div><div id="board"></div><img id="drag" hidden alt="">
+<div id="timeline" hidden>
+<div class="row"><strong id="atMove"></strong><small id="moveCount"></small></div>
+<input id="scrub" aria-label="Перемотка ходов" type="range" min="0" step="1" value="0">
+<div id="forks"></div></div>
 <div class="flex nav"><button id="first" title="В начало" data-i="first"></button><button id="prev" title="Назад" data-i="prev"></button><button id="next" title="Вперёд" data-i="next"></button><button id="last" title="В конец" data-i="last"></button></div>
 <div class="tools"><button id="practice" aria-pressed="false">Найди ход</button><button id="newGame" data-i="reset">Новая партия</button></div>
 <div id="tipTrain" hidden>Сделайте ход без подсказок. Движок сравнит его со своим выбором.</div>
@@ -162,7 +173,7 @@ em{font-style:normal;color:#b79bff}.logo{gap:6px}.extra summary{cursor:pointer;f
 <div class="row">Снизу на скриншоте<select id="orientation"><option value="w">Белые</option><option value="b">Чёрные</option></select></div>
 <p class="block">Нужна вся доска без наклона. Лучше всего подходят стандартные темы Lichess и Chess.com. Проверьте фигуры, очередь хода и рокировку перед анализом.</p><p id="uploadMsg"></p></dialog>
 <dialog id="info"><div class="row"><h2>О лаборатории</h2><button class="ghost" onclick="this.closest('dialog').close()">✕</button></div>
-<p class="block">Для разбора завершённых партий. «Найди ход» скрывает стрелки, оценку и варианты до вашего хода. «Повторить» возвращает к заданию. Потеря в пешках приблизительная, так как движок пересчитывает позицию после хода. Перетаскивайте фигуры или нажимайте две клетки. Стрелки клавиатуры перемещают по истории. Новый ход заменяет продолжение. Ветви записаны в международной нотации SAN. Оценка всегда со стороны белых. +#3 означает, что белые дают мат в три хода, −#3 — чёрные. Шкала показывает перевес, а не вероятность победы. Изменение после хода сравнивает две последние доступные оценки. Знак ≈ означает разную глубину анализа.</p>
+<p class="block">Для разбора завершённых партий. «Найди ход» скрывает стрелки, оценку и варианты до вашего хода. «Повторить» возвращает к заданию. Потеря в пешках приблизительная, так как движок пересчитывает позицию после хода. Перетаскивайте фигуры или нажимайте две клетки. Стрелки клавиатуры перемещают по истории. Новый ход после возврата создаёт отдельную ветку. Выберите ход в разделе «Варианты партии», чтобы перейти к другой ветке. Закладка сохраняет все разыгранные ходы и текущую позицию. Для снимков и FEN история начинается с загруженной позиции. Ветви записаны в международной нотации SAN. Оценка всегда со стороны белых. +#3 означает, что белые дают мат в три хода, −#3 — чёрные. Шкала показывает перевес, а не вероятность победы. Изменение после хода сравнивает две последние доступные оценки. Знак ≈ означает разную глубину анализа.</p>
 <p>«Хитрый шанс» проверяет второй и третий ходы после завершения основного поиска. Ответы соперника сравниваются на выбранной глубине. Если один ответ удерживает позицию, а второй хуже минимум на 1,5 пешки и даёт преимущество, ход отмечается. Тихую защиту без шаха и взятия считаем менее очевидной. Это эвристика, оценка может измениться.</p>
 <p class="block">Снимки обрабатываются локально. По изображению нельзя надёжно восстановить историю, рокировку или взятие на проходе. Для точного ввода используйте FEN.</p>
 <p>Stockfish.js 19.0.2 © Chess.com, Stockfish contributors · GPLv3. Фигуры Cburnett © Colin M.L. Burnett · GPL. Правила chess.js · BSD-2-Clause.</p><details class="block"><summary>Лицензии</summary><pre style="white-space:pre-wrap;font-size:11px">Copyright (c) 2025, Jeff Hlywa (jhlywa@gmail.com)
@@ -930,7 +941,7 @@ $('practice').onclick=()=>{
 }
 $('retry').onclick=()=>{let n=pos-1;trainMode(true);go(n)}
 function resetBoard(){
- if((steps.length>1||game.fen()!==new Chess().fen())&&!confirm('Начать заново? История текущей линии будет очищена.'))return
+ if((steps.length>1||game.fen()!==new Chess().fen())&&!confirm('Начать заново? Все несохранённые варианты будут очищены.'))return
  flipped=false;note();root(new Chess())
 }
 $('newGame').onclick=resetBoard
@@ -949,9 +960,72 @@ function resultTraining(line){
  $('review').hidden=false
 }
 function note(t=''){$('note').textContent=t}
-function root(g){trainMode(false);game=g;steps=[{fen:g.fen()}];pos=0;selected='';editing=false;uncertain.clear();ui();render();analyse()}
+let nodes=[]
+function makeNode(fen){return {fen,children:[],pick:0}}
+function pathFrom(list){
+ let path=[],v=list[0]
+ while(v){path.push(v);v=list[v.children[v.pick]]}
+ return path
+}
+function branch(list,parent,v,fen){
+ const prev=list[parent],turn=prev.fen.split(' '),uci=v.from+v.to+(v.promotion||'')
+ let i=prev.children.findIndex(j=>list[j].uci===uci)
+ if(i<0){
+  i=prev.children.length
+  prev.children.push(list.length)
+  list.push({...makeNode(fen),parent,uci,label:turn[5]+(turn[1]==='w'?'. ':'… ')+v.san,from:v.from,to:v.to})
+ }
+ prev.pick=i
+}
+function snapshot(){
+ return {start:nodes[0].fen,at:pos,moves:nodes.slice(1).map(n=>[n.parent,n.uci]),picks:nodes.map(n=>n.pick)}
+}
+function openBookmark(v){
+ let tree,at=0,g
+ try{
+  g=validate(v.fen)
+  if(v.tree){
+   const t=v.tree
+   tree=[makeNode(new Chess(t.start).fen())]
+   for(let [parent,uci] of t.moves){
+    let temp=new Chess(tree[parent].fen),m=temp.move(uci)
+    branch(tree,parent,m,temp.fen())
+   }
+   tree.forEach((n,i)=>n.pick=t.picks[i]||0)
+   at=t.at
+   if(pathFrom(tree)[at]?.fen!==g.fen())throw Error()
+  }
+ }catch{ $('savedInfo').textContent='Не удалось открыть сохранённую позицию.';return }
+ flipped=v.flip;root(g,tree,at);$('collection').close();note()
+}
+function timeline(){
+ $('timeline').hidden=editing||steps.length<2
+ if($('timeline').hidden)return
+ $('atMove').textContent=steps[pos].label||'Начало'
+ $('moveCount').textContent=pos+' из '+(steps.length-1)
+ $('scrub').max=steps.length-1;$('scrub').value=pos
+ $('scrub').setAttribute('aria-valuetext',$('atMove').textContent)
+ let box=$('forks');box.replaceChildren()
+ if(training)return
+ let forks=steps.map((v,i)=>[v,i]).filter(([v])=>v.children.length>1)
+ if(forks.length){
+ let title=document.createElement('small');title.textContent='Варианты партии';box.append(title)
+ for(let [v,i] of forks){
+  let row=document.createElement('div');row.className='fork'
+  v.children.forEach((id,j)=>{
+   let b=document.createElement('button');b.textContent=nodes[id].label;b.setAttribute('aria-pressed',String(j===v.pick))
+   b.onclick=()=>{v.pick=j;steps=pathFrom(nodes);go(i+1)}
+   row.append(b)
+  })
+  box.append(row)
+ }
+ }
+}
+$('scrub').oninput=e=>go(+e.target.value)
+function root(g,tree,at=0){trainMode(false);game=g;nodes=tree||[makeNode(g.fen())];steps=pathFrom(nodes);pos=at;selected='';editing=false;uncertain.clear();ui();render();analyse()}
 function ui(){$('practice').disabled=editing;$('newGame').disabled=editing;$('analysis').hidden=editing;$('editor').hidden=!editing;$('tabA').classList.toggle('on',!editing);$('tabE').classList.toggle('on',editing)}
 function render(){
+timeline()
 $("balance").hidden=editing
 let a=editing?draft:mapOf(game),last=steps[pos],moves=selected&&!editing?game.moves({square:selected,verbose:true}):[],turn=editing?$('side').value:game.turn()
 $('turn').textContent=turn==='w'?'Ход белых':'Ход чёрных';$('turn').className=turn==='b'?'black':''
@@ -973,7 +1047,7 @@ if(practice){
  review={fen:steps[pos].fen,move:v.san,best:top}
  $('review').hidden=false;$('verdict').textContent='Ваш ход '+v.san+' · Проверяем…';$('detail').textContent=''
 }
-steps.splice(++pos);steps.push({fen:game.fen(),label:before[5]+(before[1]==='w'?'. ':'… ')+v.san,from:v.from,to:v.to});selected='';note();render();analyse()}
+branch(nodes,nodes.indexOf(steps[pos]),v,game.fen());steps=pathFrom(nodes);pos++;selected='';note();render();analyse()}
 function attempt(from,to){
 let moves=game.moves({square:from,verbose:true}).filter(m=>m.to===to)
 if(moves.length>1){$('choices').innerHTML='';for(let m of moves){let b=document.createElement('button');b.innerHTML='<img width="42" src="'+pics[game.turn()==='w'?m.promotion.toUpperCase():m.promotion]+'">';b.onclick=()=>{$('promo').close();play(m)};$('choices').append(b)}$('promo').showModal()}
@@ -990,7 +1064,7 @@ window.onpointercancel=()=>{hold=null;$('drag').hidden=true;render()}
 $('board').oncontextmenu=e=>{e.preventDefault();if(editing&&e.target.closest('.sq'))paint(e.target.closest('.sq').dataset.k,'')}
 $('first').onclick=()=>go(0);$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);$('last').onclick=()=>go(steps.length-1)
 $('history').onclick=e=>{if(e.target.dataset.h)go(+e.target.dataset.h)}
-window.onkeydown=e=>{if(document.querySelector('dialog[open]')||e.target.matches('input,select'))return;if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)}
+window.onkeydown=e=>{if(document.querySelector('dialog[open]')||e.target.matches('input,select'))return;if(e.key==='Home')go(0);if(e.key==='End')go(steps.length-1);if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)}
 $('flip').onclick=()=>{flipped=!flipped;render()};$('eye').onclick=()=>{show=!show;$('eye').style.opacity=show?1:.4;arrows()}
 $('start').onclick=resetBoard
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('fen').value)}catch{$('fen').select();document.execCommand('copy')}note('FEN скопирована')}
@@ -1233,10 +1307,10 @@ try{saved=JSON.parse(localStorage.getItem('gambit-list')||'[]');$('depth').value
 $('depth').addEventListener('change',()=>{try{localStorage.setItem('gambit-depth',$('depth').value)}catch{}})
 function list(){
 $('saved').replaceChildren();$('savedInfo').textContent=saved.length?'Сохранено на устройстве: '+saved.length:'Здесь можно сохранить позицию с доски.'
-saved.forEach((v,i)=>{let r=document.createElement('div'),b=document.createElement('button'),x=document.createElement('button');r.className='row';b.textContent=v.name;b.onclick=()=>{flipped=v.flip;root(validate(v.fen));$('collection').close();note()};x.textContent='Удалить';x.onclick=()=>{if(confirm('Удалить позицию?')){saved.splice(i,1);persist()}};r.append(b,x);$('saved').append(r)})}
+saved.forEach((v,i)=>{let r=document.createElement('div'),b=document.createElement('button'),x=document.createElement('button');r.className='row';b.textContent=v.name+(v.tree?.moves.length?" · "+v.tree.moves.length+" ход.":"");b.onclick=()=>{openBookmark(v)};x.textContent='Удалить';x.onclick=()=>{if(confirm('Удалить позицию?')){saved.splice(i,1);persist()}};r.append(b,x);$('saved').append(r)})}
 function persist(){list();try{localStorage.setItem('gambit-list',JSON.stringify(saved))}catch{$('savedInfo').textContent='Хранилище недоступно, изменения только на эту сессию.'}}
 $('saves').onclick=()=>{list();$('collection').showModal()}
-$('save').onclick=()=>{try{let fen=validate(editing?makeFen():game.fen()).fen();saved.unshift({fen,flip:flipped,name:$('title').value.trim()||'Позиция · '+new Date().toLocaleString('ru')});$('title').value='';persist()}catch{$('savedInfo').textContent='Проверьте расстановку перед сохранением.'}}
+$('save').onclick=()=>{try{let fen=validate(editing?makeFen():game.fen()).fen();saved.unshift({fen,tree:editing?null:snapshot(),flip:flipped,name:$('title').value.trim()||'Позиция · '+new Date().toLocaleString('ru')});$('title').value='';persist()}catch{$('savedInfo').textContent='Проверьте расстановку перед сохранением.'}}
 async function offline(){
 if(location.protocol==='file:'){$('offline').textContent='Локальная версия · Stockfish встроен';return}
 try{let reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let hit=await caches.match(new URL('./index.html',location.href));if(!hit)throw Error();$('offline').textContent='✓ Доступно без сети'}catch{$('offline').textContent='Офлайн-запуск недоступен в этом браузере'}}

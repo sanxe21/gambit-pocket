@@ -1,5 +1,5 @@
 const prefix='gambit:'+self.registration.scope+':'
-const nameCache=prefix+'v4'
+const nameCache=prefix+'v5'
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(nameCache)
  const res=await fetch('./index.html',{cache:'reload'})
