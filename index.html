@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./180.png"><meta name="theme-color" content="#101115"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gambit"><title>Gambit Pocket</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./180.png"><meta name="theme-color" content="#101115"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gambit"><meta name="gambit-cache" content="v6"><title>Gambit Pocket</title>
 <style>/*Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -139,9 +139,51 @@ em{font-style:normal;color:#b79bff}.logo{gap:6px}.extra summary{cursor:pointer;f
 .fork button{white-space:nowrap;min-height:36px;padding:7px 12px}
 .fork [aria-pressed=true]{background:#483964;border-color:#9673dd}
 #timeline + .nav{margin-top:2px}.training #forks{display:none}
+#sections{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:4px;padding:4px;background:#1b1c22;border-radius:14px;margin:12px auto 0;width:min(94%,690px)}
+#sections button{color:#babaca;background:none;border:none;padding:6px;min-height:42px}
+#sections [aria-pressed=true],#lab .active{background:#43365f;color:#eee6ff}
+#transfer{width:100%;margin-top:9px;color:var(--purple)}
+#lab{align-items:start}
+#lab .row,#lab .flex{flex-wrap:wrap}
+#lab .stack{display:grid;gap:11px;grid-template-columns:minmax(0,1fr)}
+#lab input,#lab textarea{width:100%;font:inherit;font-size:16px}
+#lab textarea{background:#121319;border:1px solid #393944;color:inherit;padding:12px;border-radius:10px;resize:vertical}
+#lab summary{cursor:pointer;font-weight:750;padding:4px 0}
+#lab details[open] summary{margin-bottom:10px}
+#lab p,#lab small,#lab strong{overflow-wrap:anywhere}
+#lab p{font-size:13px;color:#c5c4d2}
+#lab .grow{flex:1}
+#labBoard{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;position:relative;overflow:hidden;border-radius:12px;user-select:none;-webkit-user-select:none}
+#labBoard img{left:0;top:0}
+#labBoard svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.medal{background:var(--t);color:#101115;display:inline-grid;place-items:center;font-weight:850;font-style:normal;width:23px;height:23px;border-radius:50%;flex:none}
+.sq .medal{position:absolute;right:0;top:0;z-index:3;width:44%;height:44%;font-size:clamp(11px,3.3vw,19px);box-shadow:0 1px 5px #12121a77}
+#graph{width:100%;height:78px;border:1px solid #454552;border-radius:9px;display:block;cursor:crosshair;touch-action:pan-y}
+#lab .scroll{max-height:220px;overflow:auto;position:relative}
+#lab .scroll:empty{display:none}
+#record{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#record button,#lab .branch{padding:7px;justify-content:space-between;font-variant-numeric:tabular-nums}
+#lab .branch{width:100%;margin:4px 0;text-align:left;background:linear-gradient(90deg,#b79bff22 var(--pct),transparent var(--pct))}
+#lab .hole{color:#ff9797;border-color:#913e50}
+#lab .gold{color:#ffda74;border-color:#937130}
+#lab .accent{color:#c6affe}
+#lab .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats div{border-radius:12px;padding:11px;background:#292932}
+.stats strong{display:block;font-size:23px}
+#lab progress{width:100%;accent-color:#b79bff;height:7px}
+#lab .nav{margin:0}
+#lab .nav button{min-height:42px}
+@media(max-width:740px){#sections{margin-top:6px;width:95%}#sections button{font-size:12px;padding:4px}#lab{display:flex;flex-direction:column;gap:9px}#lab>*{width:100%}#lab aside{margin:0}#lab.empty aside{order:-1}#lab.empty section{display:none}#lab .stack{gap:8px}#lab .top{margin:0}}
+#lab.empty section{display:none}
+#lab.empty{grid-template-columns:minmax(0,600px);justify-content:center}
+#lab.empty aside{max-width:600px;margin-inline:auto}
+#lab .branch{overflow-wrap:anywhere}
+#lab .stack:empty,#lab p:empty{display:none}
+#lab .sq{cursor:default}
+#lab:has(#quiz:not([hidden])) .sq{cursor:pointer}
 </style></head>
 <body><header><div class="flex logo"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#b79bff"/><path d="M10 35h25v-3H10zm2-6q1-5 8-8l-1-3-7 5-4-4 9-11V4l5 4q13 1 11 21H21q6-5 5-12-2 8-10 12Z" fill="#211736"/><circle cx="17" cy="14" r="1.5" fill="#b79bff"/></svg>Gambit <em>Pocket</em><span class="sub">Шахматная лаборатория</span></div><div class="flex"><span id="engine" class="live">Запуск движка</span><button id="saves" class="ghost" aria-label="Сохранённые позиции" data-i="bookmark"></button><button class="primary" id="import" data-i="upload">Снимок</button></div></header>
-<main><section><div class="row top"><div id="turn"></div><div class="flex"><button id="eye" class="ghost" title="Показать или скрыть стрелки" data-i="eye"></button><button class="ghost" id="flip" data-i="flip" title="Перевернуть доску"></button><button id="edit" data-i="edit">Редактор</button></div></div>
+<nav id="sections" aria-label="Разделы"><button aria-pressed="true">Скан и Ловушки</button><button>Game Review</button><button>Охотник за новинками</button></nav><main id="scanPane"><section><div class="row top"><div id="turn"></div><div class="flex"><button id="eye" class="ghost" title="Показать или скрыть стрелки" data-i="eye"></button><button class="ghost" id="flip" data-i="flip" title="Перевернуть доску"></button><button id="edit" data-i="edit">Редактор</button></div></div>
 <div id="balance"><div class="row"><strong id="lead">Оценка позиции</strong><span id="value">…</span></div><div id="rail"><div id="fill"></div></div><div class="row"><small>Белые +</small><small id="change"></small><small>− Чёрные</small></div></div><div id="board"></div><img id="drag" hidden alt="">
 <div id="timeline" hidden>
 <div class="row"><strong id="atMove"></strong><small id="moveCount"></small></div>
@@ -149,7 +191,7 @@ em{font-style:normal;color:#b79bff}.logo{gap:6px}.extra summary{cursor:pointer;f
 <div id="forks"></div></div>
 <div class="flex nav"><button id="first" title="В начало" data-i="first"></button><button id="prev" title="Назад" data-i="prev"></button><button id="next" title="Вперёд" data-i="next"></button><button id="last" title="В конец" data-i="last"></button></div>
 <div class="tools"><button id="practice" aria-pressed="false">Найди ход</button><button id="newGame" data-i="reset">Новая партия</button></div>
-<div id="tipTrain" hidden>Сделайте ход без подсказок. Движок сравнит его со своим выбором.</div>
+<button id="transfer">Перенести в Game Review</button><div id="tipTrain" hidden>Сделайте ход без подсказок. Движок сравнит его со своим выбором.</div>
 <div id="review" hidden><div><strong id="verdict"></strong><p id="detail"></p></div><button id="retry">Повторить</button></div>
 <div id="offline">Проверяю офлайн-доступ…</div><div id="note" role="status"></div></section>
 <aside><div class="panel"><div class="tabs"><button class="on" id="tabA" data-i="graph">Анализ</button><button id="tabE" data-i="edit">Редактор</button></div>
@@ -166,7 +208,50 @@ em{font-style:normal;color:#b79bff}.logo{gap:6px}.extra summary{cursor:pointer;f
 <div class="flex block"><button id="apply" class="primary">Применить</button><button id="cancel">Отмена</button></div><p id="scan"></p><p id="invalid" style="color:#ffbb83"></p></div></div>
 <details class="panel extra"><summary>История и FEN</summary><div class="row"><h3>Позиция FEN</h3><button class="ghost" id="start" data-i="reset">Начальная</button></div><div class="flex fen"><input id="fen" spellcheck="false" aria-label="Позиция FEN"><button class="ico" id="copy" title="Скопировать FEN" data-i="copy"></button><button class="ico" id="load" title="Загрузить FEN" data-i="go"></button></div>
 <h3>История ходов</h3><div id="history"></div></details>
+</aside></main><main id="lab" hidden>
+<section class="stack">
+<div class="row top"><strong id="labTurn"></strong><em id="labEval"></em><button id="labFlip" data-i="flip" aria-label="Перевернуть доску"></button></div>
+<div id="labBoard"></div>
+<div id="quiz" class="panel stack" hidden><h3 id="task"></h3><p id="feedback" aria-live="polite"></p><div class="flex"><button id="answer">Показать ход</button><button class="primary" id="advance">Дальше</button><button id="exitQuiz">Закончить</button></div></div>
+<div id="transport" class="stack">
+<div class="flex nav"><button id="rStart" data-i="first" aria-label="Начало"></button><button id="rBack" data-i="prev" aria-label="Назад"></button><button id="rNext" data-i="next" aria-label="Вперёд"></button><button id="rEnd" data-i="last" aria-label="Конец"></button></div>
+<svg id="graph" viewBox="0 0 600 90" preserveAspectRatio="none" aria-label="Оценка за белых по ходам"></svg>
+</div>
+<div class="panel stack" id="coach"><div class="row"><h3>Тренер</h3><strong id="grade"></strong></div><p id="explain"></p><div id="variants" class="stack"></div></div>
+</section>
+<aside>
+<div id="reviewPane" class="stack">
+<details id="entry" class="panel" open><summary>Разобрать партию</summary>
+<div class="stack"><textarea rows="4" id="pgnText" aria-label="Текст PGN" placeholder="Вставьте PGN или выберите файл ниже"></textarea>
+<input type="file" id="oneFile" aria-label="Файл партии" accept=".pgn,.txt,application/x-chess-pgn,text/plain">
+<div class="flex"><button id="loadGame" class="primary grow">Загрузить PGN</button><button id="example">Пример</button></div>
+<p>Одна партия с основной линией. Для разбора снимка перенесите позицию из первой вкладки.</p></div></details>
+<p id="rError" role="alert"></p>
+<div id="report" class="panel stack" hidden>
+<div class="row"><h2>Точность</h2><select id="rDepth" aria-label="Глубина"><option value="14">Глубина 14</option><option value="15">Глубина 15</option><option value="16">Глубина 16</option></select></div>
+<div class="stats"><div><small id="wn"></small><strong id="wa">—</strong></div><div><small id="bn"></small><strong id="ba">—</strong></div></div>
+<progress id="rProgress"></progress><div class="row"><small id="rStatus"></small><button id="runR">Анализ</button></div>
+<label class="row">Ошибки<select id="whose"><option value="">Обе стороны</option><option value="w">Белых</option><option value="b">Чёрных</option></select></label><button id="fix"  class="primary">Исправить мои ошибки</button><div id="record" class="scroll"></div>
+<details><summary>Как читать оценки</summary><p>График показывает Win% белых. Для каждого хода точность равна 100 × exp(−0,04354 × потеря Win% в пунктах). Итог — среднее по проверенным ходам каждой стороны. Это локальная оценка Gambit Pocket.</p><div id="legend"></div></details>
+</div></div>
+<div id="hunterPane" class="stack" hidden>
+<details id="archiveEntry" open class="panel"><summary>Архив партий</summary><div class="stack">
+<input id="nickname" placeholder="Ваш ник в PGN" aria-label="Ник игрока" autocapitalize="off" spellcheck="false">
+<input id="archive" type="file" aria-label="Архив PGN" accept=".pgn,.txt,application/x-chess-pgn,text/plain">
+<button class="primary" id="build">Построить дерево</button><p>До 5 000 стандартных партий. Архив обрабатывается на устройстве. В памяти браузера сохраняются только карточки.</p></div></details>
+<p id="importStatus" role="status"></p>
+<div id="tree" class="panel stack" hidden>
+<div class="flex"><button class="grow" id="asW"></button><button class="grow" id="asB"></button></div>
+<div class="row"><button id="up">← Назад</button><button id="topNode">К началу</button><strong id="rate"></strong></div>
+<p id="pathText"></p><small>Ход · партии и частота · победы игрока</small><div class="scroll" id="branches"></div>
+<button id="saveNode">В колоду тренировок</button>
+<button class="primary" id="audit">Аудит репертуара</button><progress id="aProgress"></progress><p id="aStatus"></p>
+<details><summary>Критерии аудита</summary><p>Ходы 4–14, минимум две партии. Красный — оценка игрока ниже −1,5 на двух глубинах подряд. Золото — соперник зевнул минимум дважды и не реже чем в трети партий из позиции. Сначала проверяются частые позиции.</p></details>
+<div id="findings" class="scroll"></div></div>
+<div class="panel stack"><div class="row"><h3>Колода тренировок</h3><em id="deckCount"></em></div><p id="deckMsg"></p><button id="trainDeck">Начать повторение</button><details><summary>Карточки</summary><div class="scroll" id="deckList"></div></details></div>
+</div>
 </aside></main>
+
 <footer><span id="source" class="live" style="display:none"></span>Stockfish 19 Lite · <a href="https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.2" target="_blank" rel="noopener">Исходный код</a> · <button class="ghost" style="display:inline-flex" id="about">Методика и лицензии</button></footer>
 <dialog id="upload"><div class="row"><h2>Импорт скриншота</h2><button class="ghost" onclick="this.closest('dialog').close()">✕</button></div>
 <label class="drop">Перетащите изображение сюда<br>или нажмите для выбора файла<input type="file" id="file" accept="image/*" hidden><p>Ctrl + V / ⌘ + V из буфера обмена</p></label>
@@ -1064,7 +1149,7 @@ window.onpointercancel=()=>{hold=null;$('drag').hidden=true;render()}
 $('board').oncontextmenu=e=>{e.preventDefault();if(editing&&e.target.closest('.sq'))paint(e.target.closest('.sq').dataset.k,'')}
 $('first').onclick=()=>go(0);$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);$('last').onclick=()=>go(steps.length-1)
 $('history').onclick=e=>{if(e.target.dataset.h)go(+e.target.dataset.h)}
-window.onkeydown=e=>{if(document.querySelector('dialog[open]')||e.target.matches('input,select'))return;if(e.key==='Home')go(0);if(e.key==='End')go(steps.length-1);if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)}
+window.onkeydown=e=>{if(page||document.querySelector('dialog[open]')||e.target.matches('input,select'))return;if(e.key==='Home')go(0);if(e.key==='End')go(steps.length-1);if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)}
 $('flip').onclick=()=>{flipped=!flipped;render()};$('eye').onclick=()=>{show=!show;$('eye').style.opacity=show?1:.4;arrows()}
 $('start').onclick=resetBoard
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('fen').value)}catch{$('fen').select();document.execCommand('copy')}note('FEN скопирована')}
@@ -1112,7 +1197,7 @@ let encoded=remote?await new Promise(r=>{let f=new FileReader();f.onload=()=>r(f
 let prefix='self.fetch=async()=>new Response(Uint8Array.from(atob("'+encoded+'"),c=>c.charCodeAt(0)),{headers:{"Content-Type":"application/wasm"}});'
 let urls=[URL.createObjectURL(new Blob([prefix,data[0]],{type:'text/javascript'})),'engine.wasm']
 let w,timeout
-function fail(){clearTimeout(timeout);w?.terminate();ready=false;cancelSearch();if(remote)boot(true);else{engineLabel('Движок недоступен');$('status').textContent='Нужен браузер с WebAssembly и Web Worker.'}}
+function fail(){if(job){job.resolve([]);job=null}clearTimeout(timeout);w?.terminate();ready=false;cancelSearch();if(remote)boot(true);else{engineLabel('Движок недоступен');$('status').textContent='Нужен браузер с WebAssembly и Web Worker.'}}
 try{engine=w=new Worker(urls[0]+'#'+encodeURIComponent(urls[1]));timeout=setTimeout(fail,12000);w.onerror=fail
 w.onmessage=e=>{if(w!==engine)return;let s=String(e.data)
 if(s==='uciok'){w.postMessage('setoption name Hash value 32');w.postMessage('isready')}
@@ -1127,15 +1212,15 @@ job.set[d][k-1]={d,score:type==='mate'?Math.sign(v)*(100000-Math.abs(v)):v,white
 let a=job.set[d]
 if(a.filter(Boolean).length===job.n){job.last=a.slice();job.tick(job.last,d)}
 };w.postMessage('uci')}catch{fail()}}
-function cancelSearch(){token++;if(job&&ready)engine.postMessage('stop');finished=false;want=false}
-async function search(g,count,id,tick){
+function cancelSearch(){token++;if(ready)engine.postMessage('stop');finished=false;want=false}
+async function search(g,count,id,tick,depth=$('depth').value){
 if(job)await job.promise
 if(id!==token||!ready)return []
 let n=Math.min(count,g.moves().length);if(!n)return []
 let resolve,promise=new Promise(r=>resolve=r)
 job={sign:g.turn()==="w"?1:-1,id,n,tick,promise,resolve,last:[],set:{}}
 engine.postMessage('setoption name MultiPV value '+count)
-engine.postMessage('position fen '+g.fen());engine.postMessage('go depth '+$('depth').value)
+engine.postMessage('position fen '+g.fen());engine.postMessage('go depth '+depth)
 return promise}
 function san(f,pv){let g=new Chess(f),out=[];for(let m of pv.slice(0,8)){try{out.push(g.move(m).san)}catch{break}}return out}
 function formatEval(n,mate=false){
@@ -1177,7 +1262,7 @@ $('lines').onpointerover=e=>{let b=e.target.closest('button');if(b){focus=+b.dat
 $('lines').onpointerleave=()=>{focus=-1;arrows()}
 function progress(s,v){$('status').textContent=s;$('bar').style.width=v+'%'}
 function huntLabel(t){$('hunt').lastChild.textContent=t}
-async function analyse(){
+async function analyse(){if(page||document.hidden)return;
 cancelSearch();let id=token;focus=-1;$('results').innerHTML='';huntLabel('Найти хитрый шанс');$('hunt').disabled=true;display([])
 $('practice').disabled=game.isGameOver()||editing||!ready
 $('newGame').disabled=editing
@@ -1279,7 +1364,7 @@ scores[p.k]=Math.min(scores[p.k]??9,e/(p.mass+mass))}
 let [[k,a],[,b]]=Object.entries(scores).sort((a,b)=>a[1]-b[1])
 return [k,a>.23||b-a<.025]}
 let reading=false
-async function readFile(file){
+async function readFile(file){if(page)return;
 if(!file||reading)return;reading=true
 if(!$('upload').open)$('upload').showModal()
 $('uploadMsg').textContent='Ищу доску и распознаю фигуры…'
@@ -1313,7 +1398,428 @@ $('saves').onclick=()=>{list();$('collection').showModal()}
 $('save').onclick=()=>{try{let fen=validate(editing?makeFen():game.fen()).fen();saved.unshift({fen,tree:editing?null:snapshot(),flip:flipped,name:$('title').value.trim()||'Позиция · '+new Date().toLocaleString('ru')});$('title').value='';persist()}catch{$('savedInfo').textContent='Проверьте расстановку перед сохранением.'}}
 async function offline(){
 if(location.protocol==='file:'){$('offline').textContent='Локальная версия · Stockfish встроен';return}
-try{let reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let hit=await caches.match(new URL('./index.html',location.href));if(!hit)throw Error();$('offline').textContent='✓ Доступно без сети'}catch{$('offline').textContent='Офлайн-запуск недоступен в этом браузере'}}
+try{let reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});await navigator.serviceWorker.ready;let hit=await caches.match(new URL('./index.html',location.href));if(!hit)throw Error();$('offline').textContent='✓ Доступно без сети'}catch{$('offline').textContent='Офлайн-запуск недоступен в этом браузере'}}
 setTimeout(()=>{if($('offline').textContent.startsWith('Проверяю'))$('offline').textContent='Офлайн-доступ пока не подтверждён'},15000)
+let page=0
+;(()=>{
+const el=(id,t)=>$(id).textContent=t,hide=(id,v)=>$(id).hidden=!!v
+const sign=g=>g.turn()==='w'?1:-1, uci=m=>m.from+m.to+(m.promotion||'')
+const win=x=>100/(1+Math.exp(-.00368208*x))
+const label=x=>Math.abs(x)>90000?formatEval(Math.sign(x)*(100000-Math.abs(x)),true):formatEval(x)
+const sleep=ms=>new Promise(r=>setTimeout(r,ms))
+let R=[],at=0,reverse=false,busy='',quiz=null,pick='',side=0,trees=[],node,worker
+const nav=[...$('sections').children]
+function stop(){
+ cancelSearch()
+ busy=''
+ if(quiz){reverse=quiz.orientation;quiz=null}
+ pick=''
+}
+function switchPage(n){
+ stop()
+ page=n
+ nav.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+ for(let id of ['scanPane','saves','import'])hide(id,n)
+ hide('lab',!n);hide('reviewPane',n!==1);hide('hunterPane',n!==2)
+ reverse=n===2&&!!side
+ if(!n){if(!editing)analyse()}else draw()
+ window.scrollTo(0,0)
+}
+nav.forEach((b,i)=>b.onclick=()=>{if(page!==i)switchPage(i)})
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(!quiz||!quiz.best||quiz.locked){stop();if(page)draw()}else cancelSearch()}
+ else if(!page&&!editing)analyse()
+})
+window.addEventListener('pagehide',stop)
+$('transfer').onclick=()=>{
+ if(editing)return note('Сначала примените изменения в редакторе.')
+ const list=steps.slice(0,pos+1).map((s,i)=>({fen:s.fen,m:i?new Chess(steps[i-1].fen).move(s.uci):null}))
+ openReview(list,{},pos);reverse=flipped;draw()
+}
+const grades=[['!!','Блестящий','#45dfcf'],['!','Отличный','#74b3ff'],['★','Лучший','#8fdb80'],['✓','Хороший','#b2cba2'],['?!','Неточность','#ffdc66'],['?','Ошибка','#ff9f56'],['??','Зевок','#ff6f77']]
+function badge(i){let [s,t,c]=grades[i];return '<i class="medal" style="--t:'+c+'" title="'+t+'">'+s+'</i>'}
+$('legend').innerHTML=grades.map((g,i)=>'<div style="margin-top:7px">'+badge(i)+' '+g[1]+'</div>').join('')
+function board(fen,m,grade,arrow,evaluation){
+ let g=new Chess(fen),a=mapOf(g),moves=pick?g.moves({square:pick,verbose:true}):[]
+ el('labTurn',g.turn()==='w'?'Ход белых':'Ход чёрных')
+ if(g.isGameOver())el('labTurn',g.isCheckmate()?'Мат':'Ничья')
+ el('labEval',evaluation==null?'':'За белых  '+label(evaluation))
+ $('labBoard').innerHTML=keys.map((_,j)=>{
+ let i=reverse?63-j:j,k=keys[i],p=a[i]
+ return '<div data-square="'+k+'" class="sq '+((j+(j>>3))%2?'dark ':'')+([m?.from,m?.to].includes(k)?'last ':'')+(pick===k?'sel ':'')+(moves.some(v=>v.to===k)?'legal ':'')+(p.toLowerCase()==='k'&&sideOf(p)===g.turn()&&g.inCheck()?'check':'')+'">'+(p?'<img draggable="false" alt="'+p+'" src="'+pics[p]+'">':'')+(j%8?'':'<span>'+k[1]+'</span>')+(j<56?'':'<b>'+k[0]+'</b>')+(grade!=null&&m?.to===k?badge(grade):'')+'</div>'
+ }).join('')
+ if(!arrow)return
+ function xy(k){let i=keys.indexOf(k);if(reverse)i=63-i;return [50+100*(i%8),50+100*(i>>3)]}
+ let [x,y]=xy(arrow.slice(0,2)),[u,v]=xy(arrow.slice(2,4)),l=Math.hypot(u-x,v-y)
+ $('labBoard').insertAdjacentHTML('beforeend','<svg viewBox="0 0 800 800"><path transform="translate('+x+' '+y+') rotate('+Math.atan2(v-y,u-x)*180/Math.PI+')" fill="#23ae7c" opacity=".86" d="M0 -10 H'+(l-40)+' v-19 L'+l+' 0 l-40 29 v-19 H0 Z"/></svg>')
+}
+$('labFlip').onclick=()=>{reverse=!reverse;draw()}
+function draw(){
+ if(!page)return
+ let r=page===1
+ $('lab').classList.toggle('empty',!quiz&&(r?!R.length:!node))
+ hide('quiz',!quiz);hide('transport',quiz||!r);hide('coach',quiz||!r)
+ hide('report',!R.length||quiz);hide('tree',!node||quiz);hide('entry',quiz);hide('archiveEntry',quiz)
+ if(quiz){board(quiz.display||quiz.fen,quiz.last,null,quiz.arrow);return}
+ if(r&&R.length)renderReview()
+ if(!r){deckUI();if(node)renderTree()}
+}
+async function evaluate(fen,id,depth=14,count=3){
+ while(!ready&&id===token){if(!engine||$('engine').textContent.includes('недоступен'))throw Error('Движок недоступен');await sleep(100)}
+ if(id!==token)throw Error()
+ let g=new Chess(fen),s=sign(g),prev
+ if(g.isGameOver())return {cp:g.isCheckmate()?-s*100000:0,lines:[]}
+ let lines=await search(g,count,id,(a,d)=>{if(d===depth-1)prev=a[0].score*s},depth)
+ if(id!==token)throw Error()
+ if(!lines.length)throw Error('Не получена оценка. Попробуйте ещё раз.')
+ return {cp:lines[0].score*s,prev,lines,best:lines[0].pv[0]}
+}
+function openReview(list,h={},index=0){
+ switchPage(1);R=list;at=index;$('whose').value=''
+ el('wn','Белые · '+(h.White||'—'));el('bn','Чёрные · '+(h.Black||'—'))
+ $('entry').open=false;el('rError','');draw();runReview()
+}
+function loadPGN(t){
+ try{
+ if(!t.trim())throw Error()
+ let g=new Chess();g.loadPgn(t.trim())
+ let moves=g.history({verbose:true})
+ if(!moves.length)throw Error()
+ openReview([{fen:moves[0].before},...moves.map(m=>({fen:m.after,m}))],g.getHeaders(),1)
+ }catch{el('rError','Не удалось прочитать партию. Проверьте PGN и оставьте одну партию с легальными ходами.')}
+}
+$('example').onclick=()=>loadPGN('[White "Александр"]\n[Black "Гость"]\n\n1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7# 1-0')
+$('loadGame').onclick=()=>loadPGN($('pgnText').value)
+$('oneFile').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;e.target.value=''
+ if(f.size>2000000)return el('rError','Для большого архива используйте «Охотник за новинками».')
+ try{let t=await f.text();if(page===1){$('pgnText').value=t;loadPGN(t)}}catch{el('rError','Не удалось открыть файл.')}
+}
+const val={p:1,b:3,n:3,r:5,q:9,k:100}
+function tactics(m){
+ let g=new Chess(m.after),before=new Chess(m.before),us=m.color,them=g.turn(),facts=[],sac=false
+ if(g.isCheckmate())return {facts:['Мат. У соперника нет легальной защиты.'],sac}
+ if(g.inCheck())facts.push('Шах. Соперник обязан защитить короля.')
+ let targets=keys.filter(k=>g.get(k)?.color===them&&g.get(k).type!=='p'&&g.attackers(k,us).includes(m.to))
+ if(targets.length>=2)facts.push('Вилка. Под ударом поля '+targets.join(' и ')+'.')
+ let x=files.indexOf(m.to[0]),y=+m.to[1],kind=m.promotion||m.piece
+ for(let [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+ if(!('q'+(dx*dy?'b':'r')).includes(kind))continue
+ let first
+ for(let a=x+dx,b=y+dy;a>=0&&a<8&&b>0&&b<=8;a+=dx,b+=dy){
+ let k=files[a]+b,p=g.get(k);if(!p)continue
+ if(p.color===us)break
+ if(first){if(p.type==='k')facts.push('Связка. Фигура на '+first+' прикрывает короля.');break}
+ first=k
+ }}
+ for(let c of g.moves({verbose:true})){
+ if(!c.captured||val[c.captured]<3||val[c.captured]<=(val[m.captured]||0))continue
+ if(c.to!==m.to&&before.isAttacked(c.to,them))continue
+ if(!g.isAttacked(c.to,us)||val[c.captured]>val[c.piece]+(val[m.captured]||0)){sac=true;facts.push('Можно отдать фигуру на '+c.to+' за активную игру.');break}
+ }
+ return {facts,sac}
+}
+function classify(i){
+ let x=R[i],b=R[i-1].ev,a=x.ev,m=x.m,s=m.color==='w'?1:-1,top=b.best===uci(m)
+ let missed=!top&&b.cp*s>90000&&a.cp*s<90000
+ let loss=top?0:Math.max(0,win(s*b.cp)-win(s*a.cp)),gap=b.lines[1]?b.lines[0].score-b.lines[1].score:0
+ let {facts,sac}=tactics(m)
+ x.loss=loss
+ x.grade=missed||loss>20?6:loss>=10?5:loss>=5?4:top?sac&&s*a.cp>0?0:gap>150?1:2:3
+ if(missed)facts.unshift('Упущен форсированный мат.')
+ if(x.grade===1)facts.push('Второй вариант уступает больше полутора пешек.')
+ if(x.grade>=4){
+ let reply=a.best?san(x.fen,[a.best])[0]:''
+ facts.push((s*b.cp>0&&s*a.cp<=0?'Инициатива потеряна. ':'')+'Потеря Win% — '+loss.toFixed(1)+' п. п.'+(reply?' Сильный ответ — '+reply+'.':''))
+ }
+ if(!facts.length)facts.push(m.captured?'Взятие на '+m.to+' меняет соотношение сил.':top?'Лучшее продолжение по оценке движка.':'Ход близок по силе к лучшему.')
+ x.text=facts.join(' ')
+}
+async function runReview(){
+ stop();busy='review';let id=token;el('rError','');draw()
+ try{
+ for(let i=0;i<R.length;i++){
+ if(R[i].ev)continue
+ let ev=await evaluate(R[i].fen,id,+$('rDepth').value)
+ if(id!==token)return
+ R[i].ev=ev;if(i)classify(i);draw()
+ }
+ }catch(e){if(id===token)el('rError',e.message)}
+ finally{if(id===token){busy='';draw()}}
+}
+$('runR').onclick=()=>{if(busy){stop();draw()}else runReview()}
+$('rDepth').onchange=()=>{R=R.map(({fen,m})=>({fen,m}));runReview()}
+function jump(i){at=Math.max(0,Math.min(R.length-1,i));draw()}
+$('rStart').onclick=()=>jump(0);$('rBack').onclick=()=>jump(at-1)
+$('rNext').onclick=()=>jump(at+1);$('rEnd').onclick=()=>jump(R.length-1)
+$('graph').onclick=e=>{let b=e.currentTarget.getBoundingClientRect();jump(Math.round((e.clientX-b.left)/b.width*(R.length-1)))}
+$('record').onclick=e=>{let b=e.target.closest('button');if(b)jump(+b.dataset.i)}
+function renderReview(){
+ let x=R[at],b=R[at?at-1:0],done=R.filter(v=>v.ev),n=done.length,N=R.length
+ board(x.fen,x.m,x.grade,b.ev?.best,x.ev?.cp)
+ el('grade',x.m?x.m.san+' · '+(grades[x.grade]?.[1]||'Ожидает анализа'):'Начальная позиция')
+ $('grade').style.color=grades[x.grade]?.[2]||''
+ el('explain',(x.text||'')+(b.ev?.best?' Лучший ход — '+san(b.fen,[b.ev.best])[0]+'. Стрелка показывает его из исходной позиции.':''))
+ $('variants').replaceChildren()
+ for(let l of b.ev?.lines||[]){
+ let p=document.createElement('p');p.textContent=l.txt+'   '+san(b.fen,l.pv).slice(0,5).join(' ');$('variants').append(p)
+ }
+ for(let c of ['w','b']){
+ let ms=done.filter(v=>v.m?.color===c)
+ el(c+'a',ms.length?(100*ms.reduce((a,v)=>a+Math.exp(-.04354*v.loss),0)/ms.length).toFixed(1)+'%':'—')
+ }
+ $('rProgress').max=N;$('rProgress').value=n
+ el('rStatus',(n===N?'Готово':busy?'Анализ':'Пауза')+' · '+n+' / '+N+' поз.')
+ el('runR',busy?'Пауза':'Продолжить');hide('runR',n===N)
+ $('fix').disabled=!R.some(isError)
+ $('rStart').disabled=$('rBack').disabled=!at;$('rEnd').disabled=$('rNext').disabled=at===N-1
+ let X=i=>600*i/Math.max(1,N-1),pts=done.map((v,i)=>X(i)+','+(88-.86*win(v.ev.cp))).join(' ')
+ $('graph').innerHTML='<rect width="600" height="90" fill="#262730"/>'+(n?'<polygon points="0,90 '+pts+' '+X(n-1)+',90" fill="#e1dced"/>':'')+'<path d="M0 45H600" stroke="#958aa9" stroke-dasharray="4 4"/><path d="M'+X(at)+' 0v90" stroke="#a070ff" stroke-width="4"/>'+done.map((v,i)=>v.grade>=4?'<circle cx="'+X(i)+'" cy="'+(88-.86*win(v.ev.cp))+'" r="5" fill="'+grades[v.grade][2]+'"/>':'').join('')
+ let rec=$('record'),old=rec.scrollTop,changed=rec.dataset.at!==String(at)
+ rec.innerHTML=R.slice(1).map(({m,grade},i)=>'<button data-i="'+(i+1)+'" class="'+(at===i+1?'active':'')+'">'+m.before.split(' ')[5]+(m.color==='w'?'. ':'… ')+m.san+(grade!=null?badge(grade):'')+'</button>').join('')
+ rec.dataset.at=at;rec.scrollTop=changed?(rec.querySelector('.active')?.offsetTop||0)-65:old
+}
+// The PGN worker builds a compact prefix tree. Positions are replayed lazily.
+function parseArchive(){
+ onmessage=async({data:{file,name}})=>{
+ try{
+ let make=()=>({n:0,w:0,finished:0,children:new Map()}),roots=[make(),make()],h={},body='',count=0,bad=0
+ function flush(){
+ if(!body.trim()||count>=5000)return
+ count++
+ let c=[h.White,h.Black].findIndex(x=>x?.trim().toLowerCase()===name)
+ if(c<0||h.FEN||h.Variant&&!/^(standard|chess|normal)$/i.test(h.Variant))return
+ let t=body.replace(/\{[^}]*\}|;[^\n]*|\$\d+/g,' ')
+ while(/\([^()]*\)/.test(t))t=t.replace(/\([^()]*\)/g,' ')
+ let moves=t.replace(/\d+\.+|\.{2,}/g,' ').replace(/[!?]/g,'').trim().split(/\s+/)
+ let result=h.Result||moves[moves.length-1],won=result===(c?'0-1':'1-0'),finished=['1-0','0-1','1/2-1/2'].includes(result)
+ moves=moves.slice(0,28).filter(m=>!['*','1-0','0-1','1/2-1/2'].includes(m))
+ if(!moves.length||moves.some(m=>!/^([KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=?[QRBN])?|[O0]-[O0](-[O0])?)[+#]?$/.test(m))){bad++;return}
+ let v=roots[c]
+ function add(){v.n++;v.w+=+won;v.finished+=+finished}
+ add()
+ for(let san of moves){
+ san=san.replace(/0/g,'O')
+ if(!v.children.has(san))v.children.set(san,make())
+ v=v.children.get(san);add()
+ }
+ }
+ let rest='',decoder=new TextDecoder()
+ for(let i=0;i<file.size&&count<5000;i+=262144){
+ let lines=(rest+decoder.decode(await file.slice(i,i+262144).arrayBuffer(),{stream:true})).split(/\r?\n/)
+ rest=lines.pop()
+ if(i+262144>=file.size)lines.push(rest+decoder.decode())
+ for(let line of lines){
+ let a=line.trim().match(/^\[(\w+)\s+"(.*)"\s*\]$/)
+ if(a){if(body.trim()){flush();body='';h={}}h[a[1]]=a[2]}
+ else if(line.trim()&&!line.startsWith('%'))body+=line+'\n'
+ if(count>=5000)break
+ }
+ postMessage({count})
+ }
+ flush();postMessage({roots,count,bad})
+ }catch{postMessage({error:'Не удалось прочитать PGN.'})}
+ }
+}
+function connect(v,parent=null,san=''){
+ v.parent=parent;v.san=san;v.depth=parent?parent.depth+1:0
+ for(let [m,k] of v.children)connect(k,v,m)
+}
+function position(v){
+ if(v.fen)return v.fen
+ if(!v.parent)return v.fen=new Chess().fen()
+ let g=new Chess(position(v.parent));v.move=g.move(v.san)
+ return v.fen=g.fen()
+}
+function route(v){let a=[];while(v.parent){a.unshift((v.depth%2?Math.ceil(v.depth/2)+'. ':'')+v.san);v=v.parent}return a.join(' ')}
+function choose(v){
+ try{position(v);node=v;draw()}catch{el('importStatus','В этой ветке есть нелегальный ход.')}
+}
+function changeSide(c){stop();side=c;reverse=!!c;choose(trees[c])}
+$('asW').onclick=()=>changeSide(0);$('asB').onclick=()=>changeSide(1)
+$('up').onclick=()=>choose(node.parent||node);$('topNode').onclick=()=>choose(trees[side])
+$('build').onclick=()=>{
+ let file=$('archive').files[0],name=$('nickname').value.trim().toLowerCase()
+ if(worker){worker.terminate();worker=null;el('build','Построить дерево');el('importStatus','Импорт остановлен.');return}
+ if(!file||!name)return el('importStatus','Выберите PGN и введите ник.')
+ stop();draw();el('build','Отменить импорт');el('importStatus','Чтение архива…')
+ let url=URL.createObjectURL(new Blob(['('+parseArchive.toString()+')()'],{type:'text/javascript'}))
+ worker=new Worker(url);URL.revokeObjectURL(url)
+ function finish(msg){worker.terminate();worker=null;el('build','Построить дерево');el('importStatus',msg)}
+ worker.onerror=()=>finish('Ошибка чтения архива.')
+ worker.onmessage=({data:d})=>{
+ if(d.error)return finish(d.error)
+ if(!d.roots)return el('importStatus','Прочитано партий · '+d.count)
+ let total=d.roots[0].n+d.roots[1].n
+ if(!total)return finish('Нет подходящих партий. Проверьте ник и стандартный формат PGN.')
+ finish('В дереве '+total+' из '+d.count+' партий · до 14-го хода.'+(d.bad?' Пропущено с ошибками · '+d.bad:''))
+ if(page===2)stop()
+ trees=d.roots;trees.forEach(v=>connect(v));side=trees[0].n?0:1;node=trees[side];position(node)
+ $('archiveEntry').open=false;$('archive').value=''
+ if(page===2){reverse=!!side;draw()}
+ }
+ worker.postMessage({file,name})
+}
+const children=v=>[...v.children.values()].sort((a,b)=>b.n-a.n)
+function rate(v){return v.finished?Math.round(v.w*100/v.finished)+'%':'—'}
+function branch(box,v,title){
+ let b=document.createElement('button');b.className='branch '+(v.hole?'hole':v.gold?'gold':'')
+ b.style.setProperty('--pct',(100*v.n/v.parent.n)+'%')
+ b.textContent=title;b.onclick=()=>choose(v);$(box).append(b)
+}
+function renderTree(){
+ let root=trees[side],f=position(node)
+ board(f,node.move,null,node.ev?.best,node.ev?.cp)
+ for(let i=0;i<2;i++){
+ let id=i?'asB':'asW';el(id,(i?'Чёрные':'Белые')+' · '+trees[i].n);$(id).classList.toggle('active',i===side);$(id).disabled=!trees[i].n
+ }
+ $('up').disabled=!node.parent;el('rate',node.n+' партий · '+rate(node))
+ el('pathText',route(node)||'Начальная позиция')
+ $('branches').replaceChildren()
+ for(let v of children(node))branch('branches',v,v.san+'   ·   '+v.n+' ('+Math.round(v.n*100/node.n)+'%)   ·   '+rate(v)+(v.hole?'  Дыра':'')+(v.gold?'  Ловушка':''))
+ if(!node.children.size)el('branches','Конец ветки')
+ auditUI(root)
+}
+function auditUI(root){
+ let n=root.checked||0,total=root.total||0
+ $('aProgress').max=total||1;$('aProgress').value=n
+ el('audit',busy?'Пауза':n&&n<total?'Продолжить аудит':'Аудит репертуара')
+ el('aStatus',root.msg|| (root.total==null?'Проверка выбранного цвета на глубине 14.':total?'Проверено '+n+' из '+total+' · найдено '+(root.hits||[]).length:'Нет повторяющихся позиций с 4-го хода.'))
+ let box=$('findings'),scroll=box.scrollTop;box.replaceChildren()
+ for(let v of root.hits||[])branch('findings',v,(v.hole?'Хроническая дыра '+label(v.ev.cp*(side?-1:1))+' ':'')+(v.gold?'Ядовитая ветка '+v.blunders+'/'+v.n+' ':'')+'· '+route(v))
+ box.scrollTop=scroll
+}
+$('audit').onclick=async()=>{
+ if(busy){stop();draw();return}
+ stop();busy='audit';let id=token,root=trees[side],s=side?-1:1,queue=[]
+ function walk(v){if(v.n<2)return;if(v.depth>=7)queue.push(v);for(let k of v.children.values())walk(k)}
+ walk(root);queue.sort((a,b)=>b.n-a.n)
+ root.total=queue.length;root.hits=root.hits||[];root.msg='';draw()
+ async function check(v){
+ if(!v.ev){let r=await evaluate(position(v),id,14,1);if(id!==token)throw Error();v.ev={cp:r.cp,prev:r.prev,best:r.best}}
+ return v.ev
+ }
+ try{
+ for(let v of queue){
+ if(v.done)continue
+ try{position(v)}catch{v.done=true;root.checked=(root.checked||0)+1;continue}
+ let a=await check(v)
+ if(id!==token)return
+ v.hole=a.cp*s< -150&&a.prev*s< -150
+ if(v.depth%2!==side&&v.depth<28){
+ let errors=0
+ for(let k of children(v)){
+ if(id!==token)return
+ try{position(k)}catch{continue}
+ let b=await check(k)
+ if(id!==token)return
+ if(a.best!==uci(k.move)&&(win(s*b.cp)-win(s*a.cp)>20||-s*a.cp>90000&&-s*b.cp<90000))errors+=k.n
+ }
+ v.blunders=errors;v.gold=errors>=2&&errors*3>=v.n
+ }
+ v.done=true;root.checked=(root.checked||0)+1
+ if(v.hole||v.gold)root.hits.push(v)
+ if(node===v||node===v.parent)draw();else auditUI(root)
+ }
+ }catch(e){if(id===token)root.msg=e.message}
+ finally{if(id===token){busy='';draw()}}
+}
+const key='gambit-pocket-deck-v1'
+let deck=[]
+try{let data=JSON.parse(localStorage.getItem(key));if(Array.isArray(data))deck=data.filter(c=>{try{return !!new Chess(c.fen)&&Number.isFinite(c.due)}catch{return false}})}catch{}
+function persistDeck(){
+ try{localStorage.setItem(key,JSON.stringify(deck));return true}
+ catch{el('deckMsg','Запись недоступна. Карточки останутся только до закрытия страницы.');return false}
+}
+function deckUI(){
+ let due=deck.filter(c=>c.due<=Date.now()).length
+ el('deckCount',due+' на сегодня · '+deck.length+' всего')
+ el('trainDeck',due?'Начать повторение':'Повторить досрочно')
+ $('trainDeck').disabled=!deck.length||!!quiz
+ $('deckList').replaceChildren()
+ deck.forEach((c,i)=>{
+ let b=document.createElement('button');b.className='branch';b.textContent='Удалить · '+c.title+' · '+new Date(c.due).toLocaleDateString('ru')
+ b.disabled=!!quiz;b.onclick=()=>{deck.splice(i,1);persistDeck();deckUI()};$('deckList').append(b)
+ })
+}
+$('saveNode').onclick=()=>{
+ let v=node
+ if(v.depth%2!==side&&v.parent)v=v.parent
+ if(v.depth%2!==side)return el('deckMsg','Выберите первый ход белых.')
+ let fen=position(v)
+ if(new Chess(fen).isGameOver())return el('deckMsg','В этой позиции партия окончена.')
+ if(deck.some(c=>c.fen===fen))return el('deckMsg','Эта позиция уже есть в колоде.')
+ deck.push({fen,title:route(v)||'Старт',due:Date.now(),level:0})
+ if(persistDeck())el('deckMsg',v===node?'Позиция добавлена.':'Добавлена позиция перед вашим ходом.')
+ deckUI()
+}
+function isError(v){return v.grade>=5&&(!$('whose').value||v.m.color===$('whose').value)}
+$('whose').onchange=draw
+$('fix').onclick=()=>start(R.flatMap((x,i)=>isError(x)?[{fen:R[i-1].fen,best:R[i-1].ev.best}]:[]))
+$('trainDeck').onclick=()=>{let due=deck.filter(c=>c.due<=Date.now());start((due.length?due:deck).slice().sort((a,b)=>a.due-b.due))}
+function start(list){
+ if(!list.length)return
+ stop();quiz={list,index:-1,orientation:reverse};nextTask()
+}
+function finishQuiz(){stop();draw()}
+$('exitQuiz').onclick=finishQuiz
+$('advance').onclick=nextTask
+async function nextTask(){
+ let q=quiz;if(++q.index>=q.list.length)return finishQuiz()
+ let item=q.list[q.index];pick=''
+ Object.assign(q,{item,fen:item.fen,best:item.best,display:null,last:null,arrow:null,locked:false,miss:false})
+ reverse=new Chess(q.fen).turn()==='b'
+ el('task','Найдите лучший ход · '+(q.index+1)+' / '+q.list.length)
+ el('feedback',q.best?'Коснитесь фигуры, затем поля назначения.':'Движок готовит задание…')
+ $('advance').disabled=true;$('answer').disabled=!q.best
+ el('advance',q.index===q.list.length-1?'Готово':'Дальше')
+ draw();$('labTurn').scrollIntoView({block:'start'})
+ if(!q.best){
+ let id=token
+ try{let ev=await evaluate(q.fen,id);if(id!==token)return;q.best=ev.best;$('answer').disabled=false;el('feedback','Сделайте ход на доске.')}
+ catch(e){if(id===token){el('feedback',e.message);$('advance').disabled=false}}
+ }
+}
+function mark(q,ok){
+ if(page!==2)return
+ let c=q.item;c.level=ok?Math.min(6,c.level+1):0
+ c.due=Date.now()+[10/1440,1,3,7,14,30,60][c.level]*86400000
+ persistDeck()
+}
+$('answer').onclick=()=>{
+ let q=quiz;q.locked=true;q.arrow=q.best;pick='';mark(q,false)
+ el('feedback','Лучший ход — '+san(q.fen,[q.best])[0]+'.')
+ $('answer').disabled=true;$('advance').disabled=false;draw()
+}
+$('labBoard').onclick=async e=>{
+ let q=quiz,k=e.target.closest('[data-square]')?.dataset.square
+ if(!q||!k||q.locked||!q.best)return
+ let g=new Chess(q.fen)
+ if(g.get(k)?.color===g.turn()){pick=pick===k?'':k;draw();return}
+ if(!pick)return
+ let moves=g.moves({verbose:true,square:pick}).filter(m=>m.to===k)
+ if(!moves.length){el('feedback','Нелегальный ход. Выберите другое поле.');return}
+ let promo=moves.length>1?prompt('Превращение в Q, R, B или N','Q')?.toLowerCase():undefined
+ let m=moves.find(v=>v.promotion===promo);if(!m)return
+ pick=''
+ if(uci(m)!==q.best){
+ if(!q.miss)mark(q,false)
+ q.miss=true;el('feedback',m.san+' — есть сильнее. Попробуйте ещё раз.');draw();return
+ }
+ q.locked=true;q.last=g.move(m);q.display=g.fen();$('answer').disabled=true
+ if(!q.miss)mark(q,true)
+ el('feedback','Верно! '+m.san);draw()
+ if(page===2&&!g.isGameOver()){
+ let id=token
+ try{
+ let ev=await evaluate(g.fen(),id,14,1);if(id!==token)return
+ q.last=g.move(ev.best);q.display=g.fen();el('feedback','Верно! '+m.san+' · Ответ Stockfish — '+q.last.san+'.');draw()
+ }catch(e){if(id===token)el('feedback','Верно! '+e.message)}
+ }
+ if(q===quiz)$('advance').disabled=false
+}
+deckUI()
+})()
+
 offline();root(game);boot(true)
 </script></body></html>
